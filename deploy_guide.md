@@ -22,6 +22,22 @@ The most reliable way to deploy this hybrid app is using **Docker**. This ensure
 
 ---
 
+## 🆘 Troubleshooting: "open Dockerfile: no such file or directory"
+
+If you see this error on Render, it means Render cannot find the `Dockerfile` in your repository. Check these 3 things:
+
+1.  **File Name**: Ensure the file is named exactly `Dockerfile` (capital **D**, no extension).
+2.  **File Location**: The `Dockerfile` must be in the **root directory** of your repository (not inside the `backend/` folder).
+3.  **Git Commit**: Ensure you have actually committed and pushed the `Dockerfile` to GitHub. Run these commands:
+    ```bash
+    git add Dockerfile .dockerignore
+    git commit -m "Add Dockerfile"
+    git push origin main
+    ```
+4.  **Render Settings**: In Render, make sure the **"Root Directory"** field is empty (or set to `.`) and the **"Dockerfile Path"** is set to `./Dockerfile`.
+
+---
+
 ## 🏗️ Alternative (Manual Python Setup)
 
 If you don't want to use Docker, you can use Render's **Python** runtime, but you must build the React frontend locally first:
