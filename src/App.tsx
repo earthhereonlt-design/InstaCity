@@ -381,7 +381,8 @@ export default function App() {
       // Fetch ONLY 1 real account to speed up initial load, mock the rest
       const famousAccounts = await Promise.all(famousUsernames.slice(0, 1).map(async (username) => {
         try {
-          const res = await axios.get(`/api/instagram/${username}`);
+          // Use AI source for fast landing page data
+          const res = await axios.get(`/api/instagram/${username}?source=ai`);
           return res.data;
         } catch (e) {
           return {
